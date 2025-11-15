@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>NavLEXA / ANSI AI Search Demo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./chatbot.css" />
+</head>
+
+<body>
+    <main class="page">
+        <header class="page-header">
+            <h1>AI Question Answering Demo</h1>
+            <p>
+                This demo sends questions to the <code>/api/ask</code> endpoint of the Azure Search Citation AI service.
+            </p>
+        </header>
+
+        <section class="controls">
+            <div class="control-group">
+                <label for="jurisdiction-select">Jurisdiction (optional)</label>
+                <select id="jurisdiction-select">
+                    <option value="">All</option>
+                    <option value="US">US</option>
+                    <option value="EU">EU</option>
+                    <option value="UK">UK</option>
+                    <option value="CA">CA</option>
+                    <option value="AU">AU</option>
+                    <option value="DE">DE</option>
+                    <option value="FR">FR</option>
+                </select>
+            </div>
+
+            <div class="control-group checkbox-group">
+                <label>
+                    <input type="checkbox" id="use-vector" checked />
+                    Use vector search
+                </label>
+                <label>
+                    <input type="checkbox" id="use-semantic" checked />
+                    Use semantic search
+                </label>
+            </div>
+        </section>
+
+        <section class="chat-wrapper">
+            <div id="chat-container"></div>
+        </section>
+    </main>
+
+    <script src="./chatbot.js"></script>
+    <script>
+        // TODO: change this to your Ubuntu VM base URL in dev/prod
+        // e.g. "https://navlexa-demo.yourdomain.com"
+        const API_BASE_URL = "http://localhost:5000";
+
+        initChatbot({
+            containerId: "chat-container",
+            apiBaseUrl: API_BASE_URL,
+            askEndpoint: "/api/ask",
+            title: "Citation AI / ANSI Demo",
+            jurisdictionElementId: "jurisdiction-select",
+            useVectorElementId: "use-vector",
+            useSemanticElementId: "use-semantic"
+        });
+    </script>
+</body>
+
+</html>
